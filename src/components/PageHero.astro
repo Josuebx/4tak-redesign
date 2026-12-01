@@ -1,0 +1,31 @@
+---
+interface Props { crumb: string; eyebrow: string; title: string; lead: string }
+const { crumb, eyebrow, title, lead } = Astro.props;
+---
+<section class="ph">
+  <div class="wrap ph-grid">
+    <div class="ph-txt">
+      <nav class="crumbs hero-in" aria-label="Brødsmuler" style="--d:0s">
+        <a href="/">4Tak</a><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span>
+      </nav>
+      <p class="eyebrow hero-in" style="--d:.06s">{eyebrow}</p>
+      <h1 class="h-display hero-in" style="--d:.12s">{title}</h1>
+      <p class="lead hero-in" style="--d:.2s">{lead}</p>
+    </div>
+    <div class="ph-side hero-in" style="--d:.28s"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .ph { padding: clamp(40px, 6vw, 88px) 0 clamp(56px, 7vw, 96px); background: var(--bg); }
+  .ph-grid { display: grid; gap: 48px; align-items: end; }
+  .ph-txt { display: grid; gap: 22px; justify-items: start; }
+  .ph h1 { max-width: 13ch; font-size: clamp(2.6rem, 5.6vw, 5rem); }
+  .crumbs { display: flex; gap: 10px; font-size: .9rem; font-weight: 600; color: var(--muted); }
+  .crumbs a { transition: color .2s; }
+  .crumbs a:hover { color: var(--blue); }
+  .crumbs [aria-current] { color: var(--navy); }
+  .hero-in { opacity: 0; transform: translateY(24px); animation: phIn 1s var(--ease) forwards; animation-delay: var(--d); }
+  @keyframes phIn { to { opacity: 1; transform: none; } }
+  @media (min-width: 1000px) { .ph-grid { grid-template-columns: 1.4fr 1fr; gap: 80px; } }
+</style>

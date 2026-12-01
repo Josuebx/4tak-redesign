@@ -1,0 +1,379 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Partners from '../components/Partners.astro';
+import { services, contact } from '../data/site';
+
+const values = [
+  { t: 'Kvalitet', d: 'Bygget for å vare', icon: '<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>' },
+  { t: 'Fagkunnskap', d: 'Godt håndverk i hvert ledd', icon: '<path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M14 6a6 6 0 0 1 6 6v3"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><rect x="2" y="15" width="20" height="4" rx="1"/>' },
+  { t: 'Pålitelighet', d: 'Vi holder det vi lover', icon: '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>' },
+];
+
+const steps = [
+  { t: 'Ta kontakt', d: 'Ring, send e-post eller fyll ut skjemaet. Fortell oss litt om bygget og prosjektet.' },
+  { t: 'Befaring', d: 'Vi kommer gjerne på befaring og ser på taket og byggets behov på stedet.' },
+  { t: 'Riktig løsning', d: 'Du får en løsning tilpasset bygget, med materialer fra etablerte leverandører.' },
+  { t: 'Utførelse', d: 'Godt håndverk i hvert ledd, med fokus på samarbeid og HMS fra start til slutt.' },
+];
+
+const scope = ['Baderom', 'Terrasser', 'Industritak', 'Parkeringsdekker'];
+---
+<Base title="4Tak AS | Landsdekkende takentreprenør" description="4Tak AS er en landsdekkende takentreprenør som leverer taktekking, isolering og solide takløsninger tilpasset ditt prosjekt.">
+
+  <!-- HERO -->
+  <section class="hero on-dark">
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <p class="eyebrow hero-in" style="--d:.05s">Landsdekkende takentreprenør</p>
+        <h1 class="h-display hero-in" style="--d:.12s">Solide takløsninger bygget for å vare.</h1>
+        <p class="lead hero-in" style="--d:.22s">Taktekking, isolering og grytetekking på alle typer tak – fra baderom og terrasser til store industritak og parkeringsdekker.</p>
+        <div class="hero-btns hero-in" style="--d:.32s">
+          <a class="btn btn--sky" href="/kontakt#skjema">Be om befaring <Arrow /></a>
+          <a class="btn btn--ghost" href="#tjenester">Se våre tjenester</a>
+        </div>
+        <a class="hero-call hero-in" style="--d:.42s" href={contact.phoneHref}>
+          <span class="hero-call-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span>Har du spørsmål? <strong>Ring oss på {contact.phone}</strong></span>
+        </a>
+      </div>
+      <div class="hero-media media" data-reveal="clip">
+        <picture>
+          <source media="(max-width: 699px)" srcset="/img/hero-mobile.webp" />
+          <source media="(max-width: 1100px)" srcset="/img/hero-900.webp" />
+          <img src="/img/hero.webp" alt="Taktekker legger membran med brenner på et flatt tak" width="1800" height="1013" fetchpriority="high" />
+        </picture>
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="hero-stats">
+        <div data-reveal style="--d:.1s"><dt>Etablert</dt><dd><span data-count="2022" data-from="1990">2022</span></dd></div>
+        <div data-reveal style="--d:.18s"><dt>Fagfolk i teamet</dt><dd><span data-count="9">9</span></dd></div>
+        <div data-reveal style="--d:.26s"><dt>Takfag under ett tak</dt><dd><span data-count="5">5</span></dd></div>
+        <div data-reveal style="--d:.34s"><dt>Landsdekkende oppdrag</dt><dd>Hele Norge</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-row">
+      {[0, 1].map(() => (
+        <div class="ticker-set">
+          {services.map((s) => (<><span>{s.title}</span><Arrow /></>))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- OM 4TAK -->
+  <section class="intro sec" aria-labelledby="intro-title">
+    <div class="wrap">
+      <div class="intro-grid">
+        <p class="eyebrow" data-reveal>Om 4Tak</p>
+        <h2 id="intro-title" class="h-xl intro-h" data-words>Et godt tak handler om mer enn å holde regnet ute.</h2>
+        <p class="lead intro-sub" data-reveal>Vi leverer solide takløsninger med fokus på kvalitet, godt håndverk og løsninger som varer – på nybygg og ved rehabilitering, med de fleste typer membraner.</p>
+      </div>
+      <ul class="values">
+        {values.map((v, i) => (
+          <li class="value" data-reveal style={`--d:${i * 0.1}s`}>
+            <span class="value-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={v.icon} /></span>
+            <span class="value-n">0{i + 1}</span>
+            <h3 class="h-md">{v.t}</h3>
+            <p>{v.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- TJENESTER -->
+  <section class="svc sec sec--white" id="tjenester" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <div data-reveal>
+          <p class="eyebrow">Våre tjenester</p>
+          <h2 id="svc-title" class="h-xl" style="margin-top:18px">Takarbeid som dekker hele behovet ditt.</h2>
+        </div>
+        <div data-reveal style="--d:.1s">
+          <p class="lead">Fem fagområder, ett team. Velg en tjeneste for å lese mer om hvordan vi jobber.</p>
+        </div>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-stage" aria-hidden="true">
+          <div class="svc-media media">
+            {services.map((s, i) => (
+              <img src={`/img/services/${s.img}.webp`} alt="" class={i === 0 ? 'on' : ''} loading="lazy" width="1400" height="788" />
+            ))}
+          </div>
+          <div class="svc-stage-cap"><span data-svc-n>01</span> / 05 — <span data-svc-t>{services[0].title}</span></div>
+        </div>
+        <ol class="svc-list">
+          {services.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.06}s`}>
+              <a href={`/tjenester#${s.slug}`} data-svc={i} class={i === 0 ? 'is-on' : ''}>
+                <span class="svc-thumb media"><img src={`/img/services/${s.img}-700.webp`} alt={s.alt} loading="lazy" width="700" height="394" /></span>
+                <span class="svc-n">{s.n}</span>
+                <span class="svc-body">
+                  <span class="svc-t">{s.title}</span>
+                  <span class="svc-d">{s.short}</span>
+                </span>
+                <span class="svc-go"><Arrow /></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="svc-more" data-reveal>
+        <a class="btn btn--ghost" href="/tjenester">Se alle våre tjenester <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OMFANG -->
+  <section class="scope sec" aria-labelledby="scope-title">
+    <div class="wrap bento">
+      <div class="b b-a" data-reveal>
+        <p class="eyebrow">Omfang</p>
+        <h2 id="scope-title" class="h-xl">Ingen oppdrag er for små eller for store.</h2>
+        <p class="lead">Med erfaring innen både synlig og tildekket membran leverer vi solide og varige løsninger tilpasset hvert enkelt prosjekt.</p>
+      </div>
+      <div class="b b-img media" data-reveal="clip">
+        <img src="/img/services/s4.webp" alt="Ferdig membrantak med sikringspunkt i morgenlys" loading="lazy" width="1400" height="862" />
+      </div>
+      <div class="b b-list on-dark" data-reveal style="--d:.05s">
+        <p class="b-k">Fra – til</p>
+        <ul>{scope.map((x, i) => <li><span>0{i + 1}</span>{x}</li>)}</ul>
+      </div>
+      <div class="b b-txt" data-reveal style="--d:.12s">
+        <p class="b-k">Nybygg og rehabilitering</p>
+        <p class="b-big">Alle typer tak, med de fleste typer membraner.</p>
+        <ul class="chips"><li class="chip">Synlig membran</li><li class="chip">Tildekket membran</li></ul>
+      </div>
+      <div class="b b-nat on-dark" data-reveal style="--d:.19s">
+        <p class="b-k">Landsdekkende</p>
+        <p class="b-big">Base i Ramnes.<br />Oppdrag i hele landet.</p>
+        <a class="link-arrow" href={contact.mapsHref} target="_blank" rel="noopener">Lundteigveien 10 <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROSESS -->
+  <section class="proc sec sec--navy on-dark" aria-labelledby="proc-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <div data-reveal>
+          <p class="eyebrow">Slik jobber vi</p>
+          <h2 id="proc-title" class="h-xl" style="margin-top:18px">Kvalitet gjennom hele prosjektet.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">Vi legger vekt på kvalitet fra første forespørsel til ferdig utført arbeid, med fokus på samarbeid og HMS.</p>
+      </div>
+      <div class="steps-wrap">
+      <span class="steps-line" data-reveal aria-hidden="true"></span>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li data-reveal style={`--d:${0.2 + i * 0.15}s`}>
+            <span class="step-n">0{i + 1}</span>
+            <h3 class="h-md">{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team sec" aria-labelledby="team-title">
+    <div class="wrap team-grid">
+      <figure class="team-fig">
+        <div class="media team-media" data-reveal="clip">
+          <img src="/img/team.webp" alt="Teamet bak 4Tak AS stående foran 4Tak-logoen" loading="lazy" width="989" height="677" />
+        </div>
+        <figcaption>Teamet bak 4Tak AS – Thomas var ikke til stede da bildet ble tatt.</figcaption>
+      </figure>
+      <div class="team-txt">
+        <p class="eyebrow" data-reveal>Teamet bak 4Tak</p>
+        <h2 id="team-title" class="h-lg" data-reveal>Etablert i 2022 av tre erfarne taktekkere og en blikkenslagermester.</h2>
+        <p class="lead" data-reveal>Vi er en landsdekkende takentreprenør med fokus på kvalitet, godt samarbeid og trygge takløsninger.</p>
+        <div class="collab" data-reveal>
+          <p class="b-k">Samarbeid</p>
+          <h3 class="h-md">Flere løsninger. Ett samarbeid.</h3>
+          <p>Gjennom vårt samarbeid med Blikkenslagermester Vidar Hansen AS kan vi også levere:</p>
+          <ul class="chips">
+            <li class="chip">Stålkonstruksjoner</li><li class="chip">Sandwichelementer</li><li class="chip">TRP</li><li class="chip">Beslagsarbeider</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Partners />
+  <CtaBand />
+</Base>
+
+<style>
+  /* HERO */
+  .hero { background: var(--navy); padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 5vw, 64px); overflow: hidden; }
+  .hero-grid { display: grid; gap: 40px; align-items: center; }
+  .hero-txt { display: grid; gap: 24px; justify-items: start; }
+  .hero h1 { max-width: 12ch; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+  .hero-call { display: inline-flex; align-items: center; gap: 14px; color: var(--on-dark-muted); margin-top: 8px; font-size: .95rem; }
+  .hero-call strong { color: #fff; font-weight: 700; display: block; transition: color .2s; }
+  .hero-call:hover strong { color: var(--sky); }
+  .hero-call-ic { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--on-dark-line); display: grid; place-items: center; color: var(--sky); transition: background .3s, color .3s; flex: none; }
+  .hero-call:hover .hero-call-ic { background: var(--sky); color: var(--navy); }
+  .hero-call-ic svg { width: 18px; height: 18px; }
+  .hero-media { aspect-ratio: 4 / 5; }
+  .hero-media img { object-position: 62% center; }
+  .hero-in { opacity: 0; transform: translateY(24px); animation: heroIn 1s var(--ease) forwards; animation-delay: var(--d); }
+  @keyframes heroIn { to { opacity: 1; transform: none; } }
+  .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); margin: clamp(40px, 5vw, 64px) 0 0; border-top: 1px solid var(--on-dark-line); }
+  .hero-stats > div { padding: 22px 16px 0 0; display: flex; flex-direction: column-reverse; gap: 4px; }
+  .hero-stats dt { color: var(--on-dark-subtle); font-size: .875rem; font-weight: 600; }
+  .hero-stats dd { margin: 0; font-size: clamp(1.75rem, 3vw, 2.6rem); font-weight: 800; color: #fff; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  @media (min-width: 700px) { .hero-media { aspect-ratio: 16 / 11; } }
+  @media (min-width: 1000px) {
+    .hero-grid { grid-template-columns: 1fr 1.08fr; gap: clamp(40px, 5vw, 80px); }
+    .hero-media { aspect-ratio: 5 / 5.4; margin-right: calc(-1 * var(--gut)); border-radius: var(--r-lg) 0 0 var(--r-lg); }
+    .hero-stats { grid-template-columns: repeat(4, 1fr); }
+    .hero-stats > div + div { padding-left: 28px; border-left: 1px solid var(--on-dark-line); }
+  }
+  @media (min-width: 1380px) { .hero-media { margin-right: calc(-1 * (100vw - var(--wrap)) / 2 - var(--gut)); } }
+
+  /* TICKER */
+  .ticker { background: var(--blue); color: #fff; overflow: hidden; padding: 22px 0; }
+  .ticker-row { display: flex; width: max-content; animation: tick 38s linear infinite; }
+  .ticker:hover .ticker-row { animation-play-state: paused; }
+  .ticker-set { display: flex; align-items: center; gap: 36px; padding-right: 36px; font-size: clamp(1.3rem, 2.4vw, 2rem); font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+  .ticker-set .arw { color: var(--sky-h); }
+  .ticker-set .arw-line { width: 40px; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* INTRO */
+  .intro-grid { display: grid; gap: 22px; }
+  .intro-h { max-width: 19ch; }
+  .intro-grid { margin-bottom: clamp(48px, 6vw, 80px); }
+  .intro-sub { margin-top: 14px; }
+  .values { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .value {
+    position: relative; background: #fff; border-radius: var(--r-lg); padding: 30px 28px 32px;
+    border: 1px solid var(--line); display: grid; gap: 8px; overflow: hidden;
+    transition: transform .5s var(--ease), border-color .3s, box-shadow .5s var(--ease);
+  }
+  .value:hover { transform: translateY(-6px); border-color: rgba(0,80,169,.35); box-shadow: 0 30px 50px -36px rgba(6,26,48,.45); }
+  .value-ic { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: rgba(0,80,169,.08); color: var(--blue); margin-bottom: 18px; transition: background .35s, color .35s, transform .6s var(--ease); }
+  .value-ic svg { width: 26px; height: 26px; }
+  .value:hover .value-ic { background: var(--blue); color: #fff; transform: rotate(-8deg); }
+  .value-n { position: absolute; top: 26px; right: 28px; font-weight: 700; font-size: .85rem; color: var(--on-dark-subtle); }
+  .value p { color: var(--muted); }
+  @media (min-width: 900px) {
+    .intro-grid { grid-template-columns: 1fr 3fr; align-items: start; }
+    .intro-sub { grid-column: 2; }
+    .values { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* TJENESTER */
+  .svc-grid { display: grid; gap: 40px; }
+  .svc-stage { display: none; }
+  .svc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); counter-reset: s; }
+  .svc-list a {
+    position: relative; display: grid; grid-template-columns: 48px 1fr 52px; gap: 14px; align-items: center;
+    padding: 26px 8px; border-bottom: 1px solid var(--line); isolation: isolate;
+  }
+  .svc-list a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bg); transform: scaleY(0); transform-origin: bottom; transition: transform .5s var(--ease); border-radius: var(--r-md); }
+  .svc-thumb { grid-column: 1 / -1; aspect-ratio: 16/9; border-radius: var(--r-md); margin-bottom: 6px; }
+  .svc-n { font-weight: 700; color: var(--on-dark-subtle); font-size: .9rem; transition: color .3s; align-self: start; padding-top: 6px; }
+  .svc-body { display: grid; gap: 6px; transition: transform .5s var(--ease); }
+  .svc-t { font-size: clamp(1.3rem, 2.1vw, 1.75rem); font-weight: 800; color: var(--navy); letter-spacing: -0.025em; line-height: 1.15; transition: color .3s; }
+  .svc-d { color: var(--muted); max-width: 46ch; }
+  .svc-go { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; color: var(--navy); transition: background .35s, color .35s, border-color .35s, transform .5s var(--ease); }
+  .svc-go .arw-line { width: 10px; }
+  .svc-list a:hover .svc-go, .svc-list a:focus-visible .svc-go { background: var(--blue); border-color: var(--blue); color: #fff; transform: rotate(-35deg); }
+  .svc-list a:hover .svc-t { color: var(--blue); }
+  .svc-list a:hover .svc-n { color: var(--blue); }
+  .svc-more { margin-top: 44px; }
+  @media (min-width: 1000px) {
+    .svc-grid { grid-template-columns: 1fr 1.15fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+    .svc-stage { display: block; position: sticky; top: calc(var(--header-h) + 32px); }
+    .svc-media { position: relative; aspect-ratio: 4/4.4; }
+    .svc-media img { position: absolute; inset: 0; opacity: 0; transform: scale(1.08); transition: opacity .7s var(--ease), transform 1.2s var(--ease); }
+    .svc-media img.on { opacity: 1; transform: scale(1); }
+    .svc-stage-cap { margin-top: 16px; font-size: .9rem; font-weight: 600; color: var(--muted); }
+    .svc-stage-cap span:first-child { color: var(--blue); font-weight: 800; }
+    .svc-thumb { display: none; }
+    .svc-list a { padding: 30px 12px; }
+    .svc-list a:hover::before, .svc-list a.is-on::before { transform: scaleY(1); }
+    .svc-list a:hover .svc-body, .svc-list a.is-on .svc-body { transform: translateX(12px); }
+    .svc-list a.is-on .svc-n, .svc-list a.is-on .svc-t { color: var(--blue); }
+  }
+
+  /* OMFANG / BENTO */
+  .bento { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  .b { border-radius: var(--r-lg); padding: clamp(26px, 3.4vw, 44px); background: #fff; border: 1px solid var(--line); display: grid; gap: 18px; align-content: start; }
+  .b-img { padding: 0; min-height: 300px; border: 0; position: relative; }
+  .b-img img { position: absolute; inset: 0; }
+  .b-a h2 { max-width: 14ch; }
+  .b-k { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+  .on-dark .b-k { color: var(--sky); }
+  .b-big { font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; color: var(--navy); }
+  .on-dark .b-big { color: #fff; }
+  .b-list { background: var(--blue); border-color: var(--blue); }
+  .b-list ul { list-style: none; margin: 0; padding: 0; }
+  .b-list li { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.22); font-size: clamp(1.3rem, 2vw, 1.65rem); font-weight: 800; letter-spacing: -0.025em; transition: padding .45s var(--ease); cursor: default; }
+  .b-list li:last-child { border-bottom: 0; }
+  .b-list li:hover { padding-left: 12px; }
+  .b-list li span { font-size: .8rem; font-weight: 700; color: var(--sky-h); }
+  .b-nat { background: var(--navy-2); border-color: var(--navy-2); align-content: space-between; }
+  @media (min-width: 760px) {
+    .bento { grid-template-columns: repeat(12, 1fr); }
+    .b-a { grid-column: span 7; }
+    .b-img { grid-column: span 5; }
+    .b-list { grid-column: span 4; }
+    .b-txt { grid-column: span 4; align-content: space-between; }
+    .b-nat { grid-column: span 4; }
+  }
+
+  /* PROSESS */
+  .steps-wrap { position: relative; }
+  .steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; }
+  .steps-line { display: none; }
+  .steps li { display: grid; gap: 12px; align-content: start; padding-left: 70px; position: relative; }
+  .step-n { position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); border: 1.5px solid var(--sky); color: var(--sky); font-weight: 800; transition: background .35s, color .35s; }
+  .steps li:hover .step-n { background: var(--sky); color: var(--navy); }
+  .steps p { color: var(--on-dark-muted); }
+  @media (min-width: 900px) {
+    .steps { grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .steps li { padding-left: 0; padding-top: 80px; }
+    .steps-line { display: block; position: absolute; left: 26px; right: 0; top: 26px; height: 2px; background: linear-gradient(90deg, var(--sky), rgba(93,169,233,.15)); transform: scaleX(0); transform-origin: left; transition: transform 1.8s var(--ease) .1s; opacity: 1 !important; }
+    .steps-line.in { transform: scaleX(1) !important; }
+  }
+
+  /* TEAM */
+  .team-grid { display: grid; gap: 48px; align-items: center; }
+  .team-media { aspect-ratio: 989 / 677; }
+  .team-fig { margin: 0; }
+  .team-fig figcaption { margin-top: 14px; font-size: .9rem; color: var(--muted); font-style: italic; }
+  .team-txt { display: grid; gap: 22px; }
+  .collab { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 12px; margin-top: 8px; }
+  .collab > p:not(.b-k) { color: var(--muted); }
+  @media (min-width: 1000px) { .team-grid { grid-template-columns: 1.15fr 1fr; gap: clamp(48px, 6vw, 96px); } }
+</style>
+
+<script>
+  // Tjenester: bytt bilde ved hover/fokus
+  const imgs = document.querySelectorAll<HTMLImageElement>('.svc-media img');
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-svc]');
+  const nEl = document.querySelector('[data-svc-n]');
+  const tEl = document.querySelector('[data-svc-t]');
+  const pick = (a: HTMLAnchorElement) => {
+    const i = Number(a.dataset.svc);
+    imgs.forEach((img, j) => img.classList.toggle('on', i === j));
+    links.forEach((l) => l.classList.toggle('is-on', l === a));
+    if (nEl) nEl.textContent = a.querySelector('.svc-n')?.textContent ?? '';
+    if (tEl) tEl.textContent = a.querySelector('.svc-t')?.textContent ?? '';
+  };
+  links.forEach((a) => { a.addEventListener('mouseenter', () => pick(a)); a.addEventListener('focus', () => pick(a)); });
+</script>

@@ -1,0 +1,83 @@
+---
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="nb" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#061a30" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:locale" content="nb_NO" />
+    <meta name="robots" content="noindex" />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Hopp til innhold</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+
+    <script>
+      // Scroll-reveal
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.08 }
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // Tellere
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cio = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target as HTMLElement; cio.unobserve(el);
+        const to = Number(el.dataset.count); const from = Number(el.dataset.from ?? 0);
+        if (reduce) { el.textContent = String(to); return; }
+        const t0 = performance.now(); const dur = 1600;
+        const step = (t: number) => {
+          const p = Math.min(1, (t - t0) / dur); const k = 1 - Math.pow(1 - p, 4);
+          el.textContent = String(Math.round(from + (to - from) * k));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }), { threshold: 0.6 });
+      document.querySelectorAll('[data-count]').forEach((el) => cio.observe(el));
+
+      // Ord-for-ord avdekking knyttet til scroll
+      const words = document.querySelectorAll<HTMLElement>('[data-words]');
+      words.forEach((el) => {
+        el.innerHTML = el.textContent!.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
+      });
+      if (words.length && !reduce) {
+        const upd = () => {
+          words.forEach((el) => {
+            const r = el.getBoundingClientRect();
+            const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
+            const ws = el.querySelectorAll<HTMLElement>('.w');
+            const n = Math.round(p * ws.length);
+            ws.forEach((w, i) => w.classList.toggle('lit', i < n));
+          });
+        };
+        addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+        upd();
+      } else words.forEach((el) => el.querySelectorAll('.w').forEach((w) => w.classList.add('lit')));
+    </script>
+    <style is:global>
+      [data-words] .w { color: rgba(6, 26, 48, 0.16); transition: color .35s ease; }
+      .on-dark [data-words] .w { color: rgba(255,255,255,.18); }
+      [data-words] .w.lit { color: var(--navy); }
+      .on-dark [data-words] .w.lit { color: #fff; }
+    </style>
+  </body>
+</html>

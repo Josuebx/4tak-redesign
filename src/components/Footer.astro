@@ -1,0 +1,66 @@
+---
+import Arrow from './Arrow.astro';
+import { services, contact } from '../data/site';
+---
+<footer class="ftr on-dark">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div class="ftr-brand">
+        <a href="/" aria-label="4Tak AS – Forside"><img src="/img/brand/logo-white.png" alt="4Tak AS" width="520" height="279" loading="lazy" /></a>
+        <p>Landsdekkende takentreprenør.<br />Solide takløsninger bygget for å vare.</p>
+        <a class="btn btn--sky" href="/kontakt#skjema">Be om befaring <Arrow /></a>
+      </div>
+      <nav class="ftr-col" aria-label="Snarveier">
+        <h3>Snarveier</h3>
+        <ul>
+          <li><a href="/">Forside</a></li>
+          <li><a href="/tjenester">Tjenester</a></li>
+          <li><a role="link" aria-disabled="true" class="is-empty">Om oss</a></li>
+          <li><a href="/kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <nav class="ftr-col" aria-label="Tjenester">
+        <h3>Tjenester</h3>
+        <ul>{services.map((s) => <li><a href={`/tjenester#${s.slug}`}>{s.title}</a></li>)}</ul>
+      </nav>
+      <div class="ftr-col">
+        <h3>Kontakt</h3>
+        <ul>
+          <li><span>Telefon</span><a href={contact.phoneHref}>{contact.phone}</a></li>
+          <li><span>E-post</span><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li><span>Adresse</span><a href={contact.mapsHref} target="_blank" rel="noopener">{contact.address}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr-bot">
+      <p>© 2026 4Tak AS. Alle rettigheter reservert</p>
+      <button type="button" class="ftr-up" data-top>Til toppen
+        <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 13V1M1.5 5.5 6 1l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--navy); padding-top: clamp(64px, 8vw, 100px); }
+  .ftr-top { display: grid; gap: 48px; padding-bottom: 56px; }
+  .ftr-brand { display: grid; gap: 20px; justify-items: start; }
+  .ftr-brand img { height: 64px; width: auto; }
+  .ftr-brand p { color: var(--on-dark-muted); max-width: 30ch; }
+  .ftr-col h3 { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-subtle); margin-bottom: 18px; }
+  .ftr-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ftr-col a { color: #fff; font-weight: 600; position: relative; transition: color .2s, padding .4s var(--ease); display: inline-block; }
+  .ftr-col a[href]:hover { color: var(--sky); padding-left: 8px; }
+  .ftr-col .is-empty { color: var(--on-dark-muted); cursor: default; }
+  .ftr-col li span { display: block; font-size: .8rem; color: var(--on-dark-subtle); }
+  .ftr-bot { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding-block: 24px 28px; border-top: 1px solid var(--on-dark-line); color: var(--on-dark-subtle); font-size: .875rem; }
+  .ftr-up { display: inline-flex; gap: 10px; align-items: center; background: none; border: 0; color: #fff; font-weight: 700; cursor: pointer; }
+  .ftr-up svg { width: 12px; height: 14px; transition: transform .4s var(--ease); }
+  .ftr-up:hover svg { transform: translateY(-4px); }
+  @media (min-width: 760px) { .ftr-top { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1080px) { .ftr-top { grid-template-columns: 1.5fr .8fr 1fr 1.1fr; } }
+</style>
+
+<script>
+  document.querySelector('[data-top]')?.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+</script>

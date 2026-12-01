@@ -1,0 +1,283 @@
+---
+import Arrow from './Arrow.astro';
+import { services, contact, nav } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="hdr" data-hdr>
+  <div class="hdr-in wrap">
+    <a href="/" class="hdr-logo" aria-label="4Tak AS – Forside">
+      <img src="/img/brand/logo.png" alt="4Tak AS" width="520" height="279" />
+    </a>
+
+    <nav class="hdr-nav" aria-label="Hovedmeny">
+      <ul>
+        {nav.map((item) => (
+          <li class={item.mega ? 'has-mega' : ''}>
+            {item.href ? (
+              <a
+                class="nl"
+                href={item.href}
+                aria-current={path === item.href ? 'page' : undefined}
+                {...(item.mega ? { 'aria-haspopup': 'true', 'aria-expanded': 'false', 'data-mega-trigger': '' } : {})}
+              >
+                <span>{item.label}</span>
+                {item.mega && (
+                  <svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+                )}
+              </a>
+            ) : (
+              <a class="nl nl--empty" role="link" aria-disabled="true"><span>{item.label}</span></a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hdr-act">
+      <a class="hdr-phone" href={contact.phoneHref}>
+        <span class="hdr-phone-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <span class="hdr-phone-tx"><small>Ring oss</small>{contact.phone}</span>
+      </a>
+      <a class="btn hdr-cta" href="/kontakt#skjema">Be om befaring <Arrow /></a>
+      <button class="burger" type="button" aria-label="Åpne meny" aria-expanded="false" aria-controls="mmenu" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mega-meny: Tjenester -->
+  <div class="mega" data-mega aria-hidden="true">
+    <div class="mega-in wrap">
+      <div class="mega-intro">
+        <p class="eyebrow">Våre tjenester</p>
+        <p class="mega-title">Takarbeid som dekker hele behovet ditt.</p>
+        <a class="link-arrow" href="/tjenester" tabindex="-1">Se alle tjenester <Arrow /></a>
+      </div>
+      <ul class="mega-list">
+        {services.map((s, i) => (
+          <li>
+            <a href={`/tjenester#${s.slug}`} data-mega-item={i} tabindex="-1">
+              <span class="mega-n">{s.n}</span>
+              <span class="mega-t">{s.title}</span>
+              <Arrow />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mega-media media" aria-hidden="true">
+        {services.map((s, i) => (
+          <img src={`/img/services/${s.img}-700.webp`} alt="" class={i === 0 ? 'on' : ''} loading="lazy" width="700" height="394" />
+        ))}
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobilmeny -->
+<div class="mm" id="mmenu" data-mm aria-hidden="true">
+  <div class="mm-in">
+    <nav aria-label="Mobilmeny">
+      <ul class="mm-list">
+        <li style="--i:0"><a href="/" aria-current={path === '/' ? 'page' : undefined}>Forside</a></li>
+        <li style="--i:1"><a href="/tjenester" aria-current={path === '/tjenester' ? 'page' : undefined}>Tjenester</a>
+          <ul class="mm-sub">
+            {services.map((s) => <li><a href={`/tjenester#${s.slug}`}><span>{s.n}</span>{s.title}</a></li>)}
+          </ul>
+        </li>
+        <li style="--i:2"><a role="link" aria-disabled="true" class="nl--empty">Om oss</a></li>
+        <li style="--i:3"><a href="/kontakt" aria-current={path === '/kontakt' ? 'page' : undefined}>Kontakt oss</a></li>
+      </ul>
+    </nav>
+    <div class="mm-foot" style="--i:4">
+      <p class="mm-q">Har du spørsmål?</p>
+      <a class="btn" href={contact.phoneHref}>Ring oss · {contact.phone}</a>
+      <a class="mm-mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <img class="mm-mascot" src="/img/brand/mascot.webp" alt="" width="600" height="673" loading="lazy" />
+    </div>
+  </div>
+</div>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: transform .5s var(--ease), border-color .3s, box-shadow .3s;
+  }
+  .hdr.is-scrolled { border-color: var(--line); box-shadow: 0 10px 30px -22px rgba(6,26,48,.35); }
+  .hdr.is-hidden { transform: translateY(-100%); }
+  .hdr-in { height: var(--header-h); display: flex; align-items: center; gap: 24px; }
+  .hdr-logo { flex: none; display: block; }
+  .hdr-logo img { height: 50px; width: auto; transition: transform .4s var(--ease); }
+  .hdr-logo:hover img { transform: translateX(3px); }
+
+  .hdr-nav { margin-inline: auto; display: none; }
+  .hdr-nav ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .nl {
+    position: relative; display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; font-weight: 600; font-size: .98rem; color: var(--navy);
+    border-radius: var(--r-sm); cursor: pointer; transition: color .25s;
+  }
+  .nl span { position: relative; }
+  .nl span::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--blue);
+    transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease);
+  }
+  .nl:hover, .nl[aria-current='page'], .has-mega.open .nl { color: var(--blue); }
+  .nl:hover span::after, .nl[aria-current='page'] span::after, .has-mega.open .nl span::after { transform: scaleX(1); transform-origin: left; }
+  .nl--empty { cursor: default; }
+  .chev { width: 11px; height: 8px; transition: transform .35s var(--ease); }
+  .has-mega.open .chev { transform: rotate(180deg); }
+
+  .hdr-act { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+  .hdr-phone { display: none; align-items: center; gap: 12px; color: var(--navy); font-weight: 700; }
+  .hdr-phone-ic {
+    width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+    border: 1.5px solid var(--line-strong); color: var(--blue); transition: background .3s, color .3s, border-color .3s;
+  }
+  .hdr-phone-ic svg { width: 18px; height: 18px; }
+  .hdr-phone:hover .hdr-phone-ic { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .hdr-phone-tx { display: grid; line-height: 1.15; font-size: 1rem; }
+  .hdr-phone-tx small { font-size: .72rem; font-weight: 600; color: var(--muted); letter-spacing: .04em; }
+  .hdr-cta { display: none; min-height: 48px; }
+
+  .burger { width: 46px; height: 46px; border: 1.5px solid var(--line-strong); border-radius: var(--r-sm); background: #fff; display: grid; place-content: center; gap: 6px; cursor: pointer; }
+  .burger span { display: block; width: 20px; height: 2px; background: var(--navy); transition: transform .45s var(--ease); }
+  .burger[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .burger[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+  @media (min-width: 980px) {
+    .hdr-nav { display: block; }
+    .hdr-nav + .hdr-act { margin-left: 0; }
+    .burger { display: none; }
+    .hdr-cta { display: inline-flex; }
+  }
+  @media (min-width: 1180px) { .hdr-phone { display: inline-flex; } }
+
+  /* Mega */
+  .mega {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: #fff; border-top: 1px solid var(--line);
+    box-shadow: 0 40px 60px -40px rgba(6,26,48,.35);
+    clip-path: inset(0 0 100% 0); visibility: hidden;
+    transition: clip-path .55s var(--ease), visibility 0s .55s;
+  }
+  .mega.open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .55s var(--ease), visibility 0s; }
+  .mega-in { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 48px; padding-block: 40px 44px; }
+  .mega-title { font-size: 1.6rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.1; margin: 14px 0 22px; max-width: 14ch; }
+  .mega-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .mega-list a {
+    display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px;
+    padding: 14px 4px; border-bottom: 1px solid var(--line); color: var(--navy); font-weight: 700;
+    transition: padding .45s var(--ease), color .25s;
+  }
+  .mega-n { font-size: .8rem; color: var(--on-dark-subtle); font-weight: 700; transition: color .25s; }
+  .mega-list a .arw { opacity: 0; transform: translateX(-10px); transition: opacity .3s, transform .45s var(--ease); color: var(--blue); }
+  .mega-list a:hover, .mega-list a:focus-visible, .mega-list a.is-hover { padding-left: 14px; color: var(--blue); }
+  .mega-list a:hover .mega-n, .mega-list a.is-hover .mega-n { color: var(--blue); }
+  .mega-list a:hover .arw, .mega-list a.is-hover .arw, .mega-list a:focus-visible .arw { opacity: 1; transform: none; }
+  .mega-media { position: relative; aspect-ratio: 4/3; border-radius: var(--r-md); }
+  .mega-media img { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .5s, transform .9s var(--ease); }
+  .mega-media img.on { opacity: 1; transform: scale(1); }
+
+  /* Mobilmeny */
+  .mm {
+    position: fixed; inset: 0; z-index: 45; background: #fff;
+    padding-top: var(--header-h); overflow-y: auto;
+    clip-path: inset(0 0 100% 0); visibility: hidden;
+    transition: clip-path .6s var(--ease-io), visibility 0s .6s;
+  }
+  .mm.open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .6s var(--ease-io), visibility 0s; }
+  .mm-in { padding: 28px var(--gut) 40px; min-height: 100%; display: flex; flex-direction: column; gap: 32px; }
+  .mm-list { list-style: none; padding: 0; margin: 0; }
+  .mm-list > li { border-bottom: 1px solid var(--line); opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .6s var(--ease); transition-delay: calc(.15s + var(--i) * .06s); }
+  .mm.open .mm-list > li, .mm.open .mm-foot { opacity: 1; transform: none; }
+  .mm-list > li > a { display: block; padding: 16px 0; font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
+  .mm-list > li > a[aria-current='page'] { color: var(--blue); }
+  .mm-sub { list-style: none; padding: 0 0 16px; margin: 0; display: grid; gap: 2px; }
+  .mm-sub a { display: flex; gap: 12px; padding: 7px 0; font-weight: 600; color: var(--muted); }
+  .mm-sub span { color: var(--blue); font-size: .8rem; font-weight: 700; padding-top: 3px; }
+  .mm-foot { position: relative; margin-top: auto; background: var(--bg); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 12px; justify-items: start; opacity: 0; transform: translateY(18px); transition: opacity .5s .45s, transform .6s var(--ease) .45s; overflow: hidden; }
+  .mm-q { font-weight: 800; color: var(--navy); font-size: 1.25rem; }
+  .mm-mail { font-weight: 600; color: var(--blue); }
+  .mm-mascot { position: absolute; right: -14px; bottom: -10px; width: 120px; }
+  @media (min-width: 980px) { .mm { display: none; } }
+  @media (max-width: 979px) { .mega { display: none; } }
+</style>
+
+<script>
+  const hdr = document.querySelector<HTMLElement>('[data-hdr]')!;
+  const mega = document.querySelector<HTMLElement>('[data-mega]')!;
+  const trigger = document.querySelector<HTMLAnchorElement>('[data-mega-trigger]');
+  const li = trigger?.closest('li');
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]')!;
+  const mm = document.querySelector<HTMLElement>('[data-mm]')!;
+
+  // Skjul ved scroll ned, vis ved scroll opp
+  let lastY = scrollY;
+  let ticking = false;
+  const onScroll = () => {
+    const y = scrollY;
+    hdr.classList.toggle('is-scrolled', y > 8);
+    const open = mega.classList.contains('open') || mm.classList.contains('open');
+    if (!open) hdr.classList.toggle('is-hidden', y > 320 && y > lastY + 2);
+    if (y < lastY - 2) hdr.classList.remove('is-hidden');
+    document.documentElement.classList.toggle('hdr-hidden', hdr.classList.contains('is-hidden'));
+    lastY = y; ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+  onScroll();
+
+  // Mega-meny
+  let closeT: number | undefined;
+  const megaLinks = mega.querySelectorAll<HTMLAnchorElement>('a');
+  const setMega = (open: boolean) => {
+    clearTimeout(closeT);
+    mega.classList.toggle('open', open);
+    li?.classList.toggle('open', open);
+    trigger?.setAttribute('aria-expanded', String(open));
+    mega.setAttribute('aria-hidden', String(!open));
+    megaLinks.forEach((a) => (a.tabIndex = open ? 0 : -1));
+  };
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (trigger && li) {
+    if (finePointer) {
+      [li, mega].forEach((el) => {
+        el.addEventListener('mouseenter', () => setMega(true));
+        el.addEventListener('mouseleave', () => { closeT = window.setTimeout(() => setMega(false), 160); });
+      });
+    }
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); setMega(true); megaLinks[0]?.focus(); }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mega.classList.contains('open')) { setMega(false); trigger.focus(); } });
+    mega.addEventListener('focusout', (e) => { if (!mega.contains(e.relatedTarget as Node) && e.relatedTarget !== trigger) setMega(false); });
+  }
+  const megaImgs = mega.querySelectorAll<HTMLImageElement>('.mega-media img');
+  mega.querySelectorAll<HTMLAnchorElement>('[data-mega-item]').forEach((a) => {
+    const show = () => {
+      const i = Number(a.dataset.megaItem);
+      megaImgs.forEach((img, j) => img.classList.toggle('on', i === j));
+      mega.querySelectorAll('[data-mega-item]').forEach((x) => x.classList.toggle('is-hover', x === a));
+    };
+    a.addEventListener('mouseenter', show);
+    a.addEventListener('focus', show);
+  });
+
+  // Mobilmeny
+  const setMM = (open: boolean) => {
+    mm.classList.toggle('open', open);
+    mm.setAttribute('aria-hidden', String(!open));
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Lukk meny' : 'Åpne meny');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    hdr.classList.remove('is-hidden');
+  };
+  burger.addEventListener('click', () => setMM(!mm.classList.contains('open')));
+  mm.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => setMM(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mm.classList.contains('open')) setMM(false); });
+</script>

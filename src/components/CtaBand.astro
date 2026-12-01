@@ -1,0 +1,51 @@
+---
+import Arrow from './Arrow.astro';
+import { contact } from '../data/site';
+interface Props { title?: string; text?: string }
+const { title = 'Trenger du hjelp med taket?', text = 'Ta kontakt med oss for å diskutere ditt prosjekt. Vi tar gjerne en hyggelig prat eller en befaring.' } = Astro.props;
+---
+<section class="cta sec" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-card" data-reveal>
+      <div class="cta-txt">
+        <p class="eyebrow">Kontakt</p>
+        <h2 id="cta-title" class="h-xl">{title}</h2>
+        <p class="lead">{text}</p>
+        <div class="cta-btns">
+          <a class="btn" href="/kontakt#skjema">Be om befaring <Arrow /></a>
+          <a class="btn btn--ghost" href={contact.phoneHref}>Ring {contact.phone}</a>
+        </div>
+      </div>
+      <ul class="cta-list">
+        <li><span>Telefon</span><a href={contact.phoneHref}>{contact.phone}</a></li>
+        <li><span>E-post</span><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        <li><span>Adresse</span><a href={contact.mapsHref} target="_blank" rel="noopener">{contact.address}</a></li>
+      </ul>
+      <img class="cta-mascot" src="/img/brand/avatar.webp" alt="Illustrasjon av en 4Tak-taktekker som snakker i telefonen" width="700" height="639" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { padding-block: clamp(64px, 8vw, 110px); }
+  .cta-card {
+    position: relative; overflow: hidden;
+    background: #fff; border-radius: calc(var(--r-lg) + 8px);
+    padding: clamp(28px, 5vw, 64px);
+    display: grid; gap: 40px;
+    border: 1px solid var(--line);
+  }
+  .cta-txt { display: grid; gap: 20px; align-content: start; position: relative; z-index: 1; }
+  .cta-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .cta-list { list-style: none; margin: 0; padding: 0; display: grid; align-content: end; position: relative; z-index: 1; }
+  .cta-list li { display: grid; gap: 2px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .cta-list span { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .cta-list a { font-weight: 700; color: var(--navy); font-size: 1.1rem; transition: color .2s; width: fit-content; }
+  .cta-list a:hover { color: var(--blue); }
+  .cta-mascot { width: min(260px, 60%); justify-self: end; margin: -20px -10px -64px 0; animation: bob 5s var(--ease-io) infinite; transform-origin: bottom center; }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-1.5deg); } }
+  @media (min-width: 980px) {
+    .cta-card { grid-template-columns: 1.35fr .9fr; column-gap: 64px; padding-right: 300px; }
+    .cta-mascot { position: absolute; right: 24px; bottom: -6px; width: 280px; margin: 0; }
+  }
+</style>

@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Partners from '../components/Partners.astro';
+import { services, contact } from '../data/site';
+---
+<Base title="Våre tjenester | 4Tak AS" description="Taktekking og isolering, grytetekking, takforvaltning, taksikring og radonsperre – solide takløsninger fra 4Tak AS.">
+  <PageHero
+    crumb="Tjenester"
+    eyebrow="Våre tjenester"
+    title="Ingen oppdrag er for små eller for store."
+    lead="Vi utfører taktekking på alt fra baderom og terrasser til store industritak og parkeringsdekker. Med erfaring innen både synlig og tildekket membran leverer vi solide og varige løsninger tilpasset hvert enkelt prosjekt."
+  >
+    <div class="idx">
+      <p class="idx-h">Dette kan vi hjelpe deg med</p>
+      <ol>
+        {services.map((s) => (
+          <li><a href={`#${s.slug}`}><span class="idx-n">{s.n}</span><span class="idx-t">{s.title}</span><Arrow /></a></li>
+        ))}
+      </ol>
+    </div>
+  </PageHero>
+
+  <!-- Fanelinje med scrollspy -->
+  <nav class="tabs" aria-label="Tjenester på denne siden">
+    <div class="wrap tabs-in">
+      <ul data-tabs>
+        {services.map((s) => (
+          <li><a href={`#${s.slug}`} data-tab={s.slug}><span>{s.n}</span>{s.title}</a></li>
+        ))}
+      </ul>
+      <span class="tabs-ind" data-ind aria-hidden="true"></span>
+    </div>
+  </nav>
+
+  <div class="svcs">
+    {services.map((s, i) => (
+      <section class={`sv sec ${i % 2 ? 'sv--flip' : ''}`} id={s.slug} aria-labelledby={`${s.slug}-h`} data-spy>
+        <div class="wrap sv-grid">
+          <div class="sv-media media" data-reveal="clip">
+            <img src={`/img/services/${s.img}.webp`} alt={s.alt} loading={i === 0 ? 'eager' : 'lazy'} width="1400" height="788" />
+          </div>
+          <div class="sv-txt">
+            <div class="sv-top" data-reveal>
+              <span class="sv-n">{s.n}</span>
+              <p class="eyebrow">{s.title}</p>
+            </div>
+            <h2 id={`${s.slug}-h`} class="h-lg" data-reveal>{s.heading}</h2>
+            <p class="sv-lead" data-reveal>{s.lead}</p>
+            <div class="sv-body" data-reveal>{s.body.map((p) => <p>{p}</p>)}</div>
+            <ul class="chips" data-reveal>{s.tags.map((t) => <li class="chip">{t}</li>)}</ul>
+            <div class="sv-btns" data-reveal>
+              <a class="btn" href={`/kontakt?tjeneste=${s.slug}#skjema`}>Be om befaring <Arrow /></a>
+              <a class="link-arrow" href={contact.phoneHref}>Ring {contact.phone} <Arrow /></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="sec sec--navy on-dark collabx" aria-labelledby="col-h">
+    <div class="wrap collabx-grid">
+      <div data-reveal>
+        <p class="eyebrow">Samarbeid</p>
+        <h2 id="col-h" class="h-xl" style="margin-top:18px">Flere løsninger. Ett samarbeid.</h2>
+      </div>
+      <div class="collabx-r" data-reveal style="--d:.1s">
+        <p class="lead">Gjennom vårt samarbeid med Blikkenslagermester Vidar Hansen AS kan vi også levere stålkonstruksjoner, sandwichelementer, TRP og beslagsarbeider.</p>
+        <ul class="xl-list">
+          {['Stålkonstruksjoner', 'Sandwichelementer', 'TRP', 'Beslagsarbeider'].map((x, i) => <li><span>+{i + 1}</span>{x}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Partners />
+  <CtaBand />
+</Base>
+
+<style>
+  /* Indeks i hero */
+  .idx { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 26px 26px 14px; }
+  .idx-h { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .idx ol { list-style: none; margin: 0; padding: 0; }
+  .idx a { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; padding: 13px 0; border-top: 1px solid var(--line); font-weight: 700; color: var(--navy); transition: padding .45s var(--ease), color .25s; }
+  .idx li:first-child a { border-top: 0; }
+  .idx-n { font-size: .8rem; color: var(--on-dark-subtle); transition: color .25s; }
+  .idx a .arw { color: var(--blue); opacity: 0; transform: translateX(-8px); transition: opacity .3s, transform .45s var(--ease); }
+  .idx a:hover { padding-left: 10px; color: var(--blue); }
+  .idx a:hover .idx-n { color: var(--blue); }
+  .idx a:hover .arw { opacity: 1; transform: none; }
+
+  /* Faner */
+  .tabs { position: sticky; top: var(--header-h); z-index: 40; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-block: 1px solid var(--line); transition: top .5s var(--ease); }
+  :global(html.hdr-hidden) .tabs { top: 0; }
+  .tabs-in { position: relative; overflow-x: auto; scrollbar-width: none; }
+  .tabs-in::-webkit-scrollbar { display: none; }
+  .tabs ul { display: flex; list-style: none; margin: 0; padding: 0; gap: 4px; min-width: max-content; }
+  .tabs a { display: flex; gap: 10px; align-items: center; padding: 18px 16px; font-weight: 700; font-size: .95rem; color: var(--muted); white-space: nowrap; transition: color .25s; }
+  .tabs a span { font-size: .75rem; color: var(--on-dark-subtle); transition: color .25s; }
+  .tabs a:hover, .tabs a.on { color: var(--navy); }
+  .tabs a.on span { color: var(--blue); }
+  .tabs-ind { position: absolute; bottom: 0; left: 0; height: 3px; width: 0; background: var(--blue); border-radius: 3px 3px 0 0; transition: transform .5s var(--ease), width .5s var(--ease); }
+
+  /* Tjenesteseksjoner */
+  .sv { border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 62px); }
+  .sv:nth-child(even) { background: #fff; }
+  .sv-grid { display: grid; gap: 40px; align-items: center; }
+  .sv-media { aspect-ratio: 4/3.2; }
+  .sv-txt { display: grid; gap: 20px; justify-items: start; }
+  .sv-top { display: flex; align-items: center; gap: 18px; }
+  .sv-n { font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--blue); }
+  .sv-lead { font-size: 1.15rem; font-weight: 600; color: var(--navy); max-width: 44ch; line-height: 1.5; }
+  .sv-body { display: grid; gap: 12px; color: var(--muted); max-width: 52ch; }
+  .sv-btns { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-top: 8px; }
+  .sv-media img { transition: transform 1.2s var(--ease); }
+  .sv-media:hover img { transform: scale(1.04); }
+  @media (min-width: 1000px) {
+    .sv-grid { grid-template-columns: 1.1fr 1fr; gap: clamp(48px, 7vw, 110px); }
+    .sv--flip .sv-media { order: 2; }
+  }
+
+  /* Samarbeid */
+  .collabx-grid { display: grid; gap: 40px; }
+  .collabx-r { display: grid; gap: 28px; }
+  .xl-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--on-dark-line); }
+  .xl-list li { display: flex; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--on-dark-line); font-size: clamp(1.3rem, 2.2vw, 1.8rem); font-weight: 800; letter-spacing: -0.025em; transition: padding .45s var(--ease), color .25s; }
+  .xl-list li:hover { padding-left: 14px; color: var(--sky); }
+  .xl-list span { font-size: .8rem; font-weight: 700; color: var(--sky); }
+  @media (min-width: 1000px) { .collabx-grid { grid-template-columns: 1fr 1fr; gap: 96px; } }
+</style>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLAnchorElement>('[data-tab]');
+  const ind = document.querySelector<HTMLElement>('[data-ind]')!;
+  const wrap = document.querySelector<HTMLElement>('.tabs-in')!;
+  const setActive = (slug: string) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === slug;
+      t.classList.toggle('on', on);
+      if (on) {
+        t.setAttribute('aria-current', 'true');
+        ind.style.width = `${t.offsetWidth}px`;
+        ind.style.transform = `translateX(${t.offsetLeft}px)`;
+        const target = t.offsetLeft - wrap.clientWidth / 2 + t.offsetWidth / 2;
+        wrap.scrollTo({ left: target, behavior: 'smooth' });
+      } else t.removeAttribute('aria-current');
+    });
+  };
+  const secs = [...document.querySelectorAll<HTMLElement>('[data-spy]')];
+  const spy = () => {
+    const mid = innerHeight * 0.5;
+    let cur = secs[0];
+    secs.forEach((s) => { if (s.getBoundingClientRect().top <= mid) cur = s; });
+    if (cur && !document.querySelector(`[data-tab="${cur.id}"].on`)) setActive(cur.id);
+  };
+  addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
+  addEventListener('resize', () => { const on = document.querySelector<HTMLAnchorElement>('[data-tab].on'); if (on) setActive(on.dataset.tab!); });
+  spy();
+  setActive((location.hash.slice(1) && secs.some((s) => s.id === location.hash.slice(1))) ? location.hash.slice(1) : secs[0].id);
+</script>
